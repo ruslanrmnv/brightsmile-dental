@@ -1,0 +1,549 @@
+/* BrightSmile Dental — design tokens */
+:root {
+  /* color */
+  --bg-900: #0C0C0C;
+  --bg-800: #111213;
+  --bg-light: #F2F1EF;
+  --text-light: #EDEDEA;
+  --text-dark: #161616;
+  --text-secondary: rgba(237, 237, 234, 0.55);
+  --accent: #2F9E8F;
+  --hairline: rgba(255, 255, 255, 0.12);
+  --hairline-dark: rgba(22, 22, 22, 0.15);
+  --text-secondary-dark: rgba(22, 22, 22, 0.6);
+
+  /* type */
+  --font-display: "Switzer", system-ui, sans-serif;
+  --size-hero: clamp(3.5rem, 9vw, 8rem);
+  --size-h2: clamp(2.5rem, 5.5vw, 4.25rem);
+  --size-body: 1rem;
+  --size-label: 0.6875rem; /* 11px */
+
+  /* space */
+  --space-section: clamp(7.5rem, 12vw, 10rem); /* 120–160px */
+  --space-gutter: clamp(1.25rem, 4vw, 3rem);
+  --container: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg-900);
+  color: var(--text-light);
+  font-family: var(--font-display);
+  font-size: var(--size-body);
+  font-weight: 400;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* header */
+.site-header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 3vw, 2.5rem) var(--space-gutter);
+}
+
+.logo {
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 1.125rem;
+  letter-spacing: 0.02em;
+}
+
+.menu-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: background-color 250ms, color 250ms;
+}
+
+.menu-btn:hover {
+  background: var(--text-light);
+  color: var(--text-dark);
+}
+
+/* hero */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.75) saturate(0.8);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-block: clamp(5rem, 12vh, 7.5rem) clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.hero__title {
+  margin: auto 0;
+  font-size: var(--size-hero);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.hero__line {
+  display: block;
+  overflow: hidden;
+}
+
+.hero__line-inner {
+  display: block;
+}
+
+.hero__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-gutter);
+  border-top: 1px solid var(--hairline);
+  padding-top: 1.5rem;
+}
+
+/* section label: / SERVICES */
+.section-label {
+  margin: 0;
+  font-size: var(--size-label);
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* introduction — light break */
+.intro {
+  background: var(--bg-light);
+  color: var(--text-dark);
+  padding-block: var(--space-section);
+}
+
+.intro .section-label {
+  color: var(--text-secondary-dark);
+}
+
+.intro__grid {
+  display: grid;
+  gap: clamp(3.5rem, 7vw, 6rem);
+}
+
+.section-title {
+  margin: 1.5rem 0 0;
+  font-size: var(--size-h2);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.intro__body {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--hairline-dark);
+  padding-top: 2rem;
+  max-width: 60ch;
+}
+
+.intro__body p {
+  margin: 0 0 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.intro__body p:last-child {
+  margin-bottom: 0;
+}
+
+.intro__text .pill-btn {
+  margin-top: 2.5rem;
+}
+
+.intro__media {
+  margin: 0;
+}
+
+.intro__portrait-frame {
+  overflow: hidden;
+}
+
+.intro__portrait {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+.intro__media:hover .intro__portrait {
+  transform: scale(1.03);
+}
+
+.intro__caption {
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .intro__grid {
+    grid-template-columns: minmax(0, 45fr) minmax(0, 42fr);
+    justify-content: space-between;
+    align-items: start;
+  }
+
+  .intro__media {
+    margin-top: 3.5rem; /* staggered baseline, editorial offset */
+  }
+}
+
+/* pill outline button */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 2.25rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: var(--size-label);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 250ms, color 250ms;
+}
+
+.intro .pill-btn:hover {
+  background: var(--text-dark);
+  color: var(--bg-light);
+}
+
+.contact .pill-btn:hover {
+  background: var(--text-light);
+  color: var(--bg-900);
+}
+
+/* services — numbered menu */
+.services {
+  background: var(--bg-800);
+  padding-block: var(--space-section);
+}
+
+.services__note {
+  margin: 1.5rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  max-width: 60ch;
+}
+
+.services__list {
+  list-style: none;
+  margin: clamp(3rem, 6vw, 4.5rem) 0 0;
+  padding: 0;
+}
+
+.service {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "num price"
+    "name name"
+    "desc desc";
+  gap: 0.75rem var(--space-gutter);
+  padding-block: 2rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.service:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.service__num {
+  grid-area: num;
+  font-size: var(--size-label);
+  letter-spacing: 0.15em;
+  color: var(--text-secondary);
+}
+
+.service__name {
+  grid-area: name;
+  margin: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.service__desc {
+  grid-area: desc;
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  max-width: 48ch;
+}
+
+.service__price {
+  grid-area: price;
+  margin: 0;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .service {
+    grid-template-columns: 3.5rem minmax(0, 4fr) minmax(0, 5fr) auto;
+    grid-template-areas: "num name desc price";
+    align-items: baseline;
+    padding-block: 2.5rem;
+  }
+}
+
+/* contact */
+.contact {
+  background: var(--bg-900);
+  padding-block: var(--space-section);
+}
+
+.contact__grid {
+  display: grid;
+  gap: clamp(3rem, 7vw, 6rem);
+}
+
+.contact__note {
+  margin: 2rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  max-width: 44ch;
+}
+
+.contact__form {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.field label {
+  font-size: var(--size-label);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-light);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.contact__form .pill-btn {
+  justify-self: start;
+}
+
+.contact__fineprint {
+  margin: -0.75rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 768px) {
+  .contact__grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    align-items: start;
+  }
+}
+
+/* footer */
+.site-footer {
+  background: var(--bg-900);
+  border-top: 1px solid var(--hairline);
+  padding-block: clamp(4rem, 8vw, 6rem) 2rem;
+}
+
+.site-footer__grid {
+  display: grid;
+  gap: 3rem;
+}
+
+.site-footer__wordmark {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.site-footer__lines {
+  margin: 1.25rem 0 0;
+  font-size: 0.9375rem;
+  font-style: normal;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.site-footer__lines a {
+  color: var(--text-light);
+  text-decoration: none;
+  transition: color 250ms;
+}
+
+.site-footer__lines a:hover {
+  color: var(--accent);
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: clamp(3.5rem, 7vw, 5rem);
+  border-top: 1px solid var(--hairline);
+  padding-top: 1.5rem;
+}
+
+.site-footer__bottom p {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 768px) {
+  .site-footer__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem var(--space-gutter);
+  }
+
+  .site-footer__wordmark {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-footer__grid {
+    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  }
+
+  .site-footer__wordmark {
+    grid-column: auto;
+  }
+}
+
+/* text link with arrow */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: var(--size-label);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.arrow-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 6px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease;
+}
+
+.arrow-link:hover::after {
+  transform: scaleX(1);
+}
+
+.arrow-link svg {
+  transition: transform 250ms ease;
+}
+
+.arrow-link:hover svg {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
