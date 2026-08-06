@@ -75,6 +75,36 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
   }
 })();
 
+/* Contact form: no backend, so answer in the page instead of POSTing to "#"
+   and losing everything the visitor typed. Native validation runs first —
+   this only fires once the fields are actually valid. */
+(() => {
+  const form = document.querySelector(".contact__form");
+  if (!form) return;
+
+  const button = form.querySelector('button[type="submit"]');
+  const status = form.querySelector(".contact__status");
+  const nameField = form.querySelector("#contact-name");
+  const label = button.textContent;
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    button.disabled = true;
+    button.textContent = "Sending";
+    status.textContent = "";
+
+    setTimeout(() => {
+      const name = nameField.value.trim().split(" ")[0];
+      status.textContent = name
+        ? `Thanks, ${name}. You'd hear back within a working day — but this is a demo, so nothing was sent.`
+        : "Thanks. You'd hear back within a working day — but this is a demo, so nothing was sent.";
+      button.disabled = false;
+      button.textContent = label;
+      form.reset();
+    }, 700);
+  });
+})();
+
 /* FAQ needs no JS: <details> handles state, CSS handles the reveal. */
 
 /* Only one answer open at a time — keeps the list scannable */
@@ -137,9 +167,10 @@ if (window.gsap && !reduceMotion) {
     )
     .from(
       // the header's children, never the header itself: a transform on it
-      // would make the fixed drawer resolve against the header, not the viewport
+      // would make the fixed drawer resolve against the header, not the viewport.
+      // clearProps hands the drawer's opacity back to CSS once the intro is done.
       [".logo", ".site-nav", ".site-header__actions"],
-      { y: -16, opacity: 0, duration: 0.6 },
+      { y: -16, opacity: 0, duration: 0.6, clearProps: "opacity,transform" },
       "<"
     );
 

@@ -197,7 +197,10 @@ img {
 }
 
 @media (max-width: 1023px) {
-  .site-nav.is-open {
+  /* The drawer is always laid out and hidden with visibility, so opening and
+     closing are both real transitions. A display swap cannot animate, and a
+     JS-driven exit could strand the panel open if a frame is missed. */
+  .site-nav {
     display: flex;
     position: fixed;
     inset: 0;
@@ -208,18 +211,45 @@ img {
     gap: 0;
     background: var(--bg-900);
     padding: var(--space-gutter);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 180ms ease, visibility 0s linear 180ms;
   }
 
-  .site-nav.is-open a {
+  .site-nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 260ms ease, visibility 0s;
+  }
+
+  .site-nav a {
     width: 100%;
     padding-block: 1.5rem;
     border-bottom: 1px solid var(--hairline);
     font-size: 1.25rem;
     letter-spacing: 0.02em;
     text-transform: none;
+    /* closed state doubles as the exit: quicker than the entrance */
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition: opacity 150ms ease, transform 200ms ease;
   }
 
-  .site-nav.is-open a::after {
+  .site-nav.is-open a {
+    opacity: 1;
+    transform: none;
+    transition: opacity 320ms ease, transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* links arrive one after another, the reveal the rest of the page uses */
+  .site-nav.is-open a:nth-child(1) { transition-delay: 60ms; }
+  .site-nav.is-open a:nth-child(2) { transition-delay: 120ms; }
+  .site-nav.is-open a:nth-child(3) { transition-delay: 180ms; }
+  .site-nav.is-open a:nth-child(4) { transition-delay: 240ms; }
+
+  .site-nav a::after {
     display: none;
   }
 }
@@ -973,6 +1003,23 @@ img {
 
 .contact__form .pill-btn {
   justify-self: start;
+}
+
+.contact__status:empty {
+  display: none;
+}
+
+.contact__status {
+  margin: -0.75rem 0 0;
+  border-left: 1px solid var(--accent);
+  padding-left: 1rem;
+  font-size: 0.9375rem;
+  max-width: 44ch;
+}
+
+.contact__form .pill-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .contact__fineprint {
