@@ -479,97 +479,142 @@ img {
   }
 }
 
-/* patient quote — full-bleed photo band */
-.quote {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  min-height: clamp(30rem, 70vh, 44rem);
-  overflow: hidden;
+/* patient reviews — three framed comments drifting slowly in the section */
+.reviews {
+  background: var(--bg-900);
+  padding-block: var(--space-section);
+  overflow: hidden; /* the float drift must never create horizontal scroll */
 }
 
-.quote__media {
-  position: absolute;
-  inset: 0;
-}
-
-.quote__photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 70% center;
-  filter: brightness(0.8) saturate(0.75);
-}
-
-/* directional shade on the text side only — keeps the subject fully lit */
-.quote__media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(12, 12, 12, 0.85) 0%,
-    rgba(12, 12, 12, 0.35) 55%,
-    rgba(12, 12, 12, 0.15) 100%
-  );
-}
-
-@media (min-width: 768px) {
-  .quote__media::after {
-    background: linear-gradient(
-      100deg,
-      var(--bg-900) 0%,
-      rgba(12, 12, 12, 0.8) 45%,
-      rgba(12, 12, 12, 0) 85%
-    );
-  }
-}
-
-.quote__content {
-  position: relative;
-  z-index: 1;
-  padding-block: clamp(3rem, 8vw, 5rem);
-}
-
-.quote__text {
+.reviews__stat {
   margin: 1.5rem 0 0;
-  max-width: 26ch;
-}
-
-.quote__text p {
-  margin: 0;
-  font-size: clamp(1.375rem, 2.8vw, 2.125rem);
-  font-weight: 300;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
-.quote__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-  max-width: 34rem; /* stays inside the shaded side of the photo */
-  margin-top: clamp(2rem, 4vw, 3rem);
-  border-top: 1px solid var(--hairline);
-  padding-top: 1.25rem;
-}
-
-.quote__author,
-.quote__stat {
-  margin: 0;
   font-size: 0.9375rem;
-}
-
-.quote__author span,
-.quote__stat {
   color: var(--text-secondary);
 }
 
-.quote__author span {
-  margin-left: 0.75rem;
+.reviews__field {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.review-card {
+  margin: 0;
+  border: 1px solid var(--hairline);
+  background: var(--bg-800);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  /* slow organic drift; each card gets its own duration and phase below */
+  animation: review-float 12s ease-in-out infinite;
+}
+
+.review-card__quote {
+  margin: 0;
+}
+
+.review-card__quote p {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 300;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.review-card__who {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.review-card__avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%; /* full radius allowed */
+  object-fit: cover;
+  filter: saturate(0.7) contrast(0.95);
+}
+
+.review-card__id {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.45;
+  font-size: 0.9375rem;
+}
+
+.review-card__since {
+  color: var(--text-secondary);
+}
+
+/* tablet: zigzag single column */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .review-slot {
+    max-width: 36rem;
+  }
+
+  .review-slot:nth-child(2) {
+    margin-left: auto;
+  }
+
+  .review-slot:nth-child(3) {
+    margin-left: 15%;
+  }
+}
+
+/* desktop: staggered editorial placement, never a symmetric card row */
+@media (min-width: 1024px) {
+  .reviews__field {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2.5rem 0;
+  }
+
+  .review-slot:nth-child(1) {
+    grid-column: 1 / 6;
+  }
+
+  .review-slot:nth-child(2) {
+    grid-column: 8 / 13;
+    margin-top: 7rem;
+  }
+
+  .review-slot:nth-child(3) {
+    grid-column: 4 / 10;
+  }
+}
+
+/* drift path: transform-only, ≤20px, desynced per card.
+   The global reduced-motion block kills this animation. */
+@keyframes review-float {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(8px, -12px, 0);
+  }
+  50% {
+    transform: translate3d(-2px, -20px, 0);
+  }
+  75% {
+    transform: translate3d(-10px, -8px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.review-slot:nth-child(1) .review-card {
+  animation-duration: 11s;
+}
+
+.review-slot:nth-child(2) .review-card {
+  animation-duration: 14s;
+  animation-delay: -5s;
+}
+
+.review-slot:nth-child(3) .review-card {
+  animation-duration: 12.5s;
+  animation-delay: -9s;
 }
 
 /* questions — hairline accordion */

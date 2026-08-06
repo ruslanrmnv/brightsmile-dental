@@ -23,7 +23,8 @@ npx serve .
 
 - Design rules and hard constraints live in `CLAUDE.md`; reference screenshots in `reference/`.
 - Type: Switzer (Fontshare), weight 300 for display.
-- Photography: Unsplash. Portrait by Meysam Moghimzade.
+- Photography: Unsplash. Founder portrait by Meysam Moghimzade; review avatars
+  by Esther Masscheleyn, Pratik Prasad and Ronny Sison.
 - The contact form is a placeholder — no backend yet.
-- Patient quote and review figures are invented for the demo, like the clinic itself.
+- Patient reviews, names and review figures are invented for the demo, like the clinic itself.
 - Every push to `main` auto-deploys via Netlify.
