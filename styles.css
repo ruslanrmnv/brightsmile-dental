@@ -151,10 +151,6 @@ img {
   transform: scaleX(1);
 }
 
-.pill-btn--light:hover {
-  background: var(--text-light);
-  color: var(--bg-900);
-}
 
 .logo {
   display: inline-flex;
@@ -408,6 +404,20 @@ img {
 .intro .pill-btn:hover {
   background: var(--text-dark);
   color: var(--bg-light);
+}
+
+/* The one filled control on the site — booking owns the attention, and every
+   other pill stays outline so there is never a second primary on screen.
+   Must sit after .pill-btn: same specificity, source order decides. */
+.pill-btn--light {
+  background: var(--text-light);
+  color: var(--bg-900);
+  border-color: var(--text-light);
+}
+
+.pill-btn--light:hover {
+  background: transparent;
+  color: var(--text-light);
 }
 
 /* booking stays reachable on small screens, just tighter */
