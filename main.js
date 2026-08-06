@@ -15,18 +15,27 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
   setStuck();
   window.addEventListener("scroll", setStuck, { passive: true });
 
+  /* body overflow alone can't hold the page still once ScrollSmoother owns
+     the scroll — it moves content with a transform, so pause it too. */
+  const lockScroll = (locked) => {
+    if (locked) document.body.style.overflow = "hidden";
+    else document.body.style.removeProperty("overflow");
+    const smoother = window.ScrollSmoother && ScrollSmoother.get();
+    if (smoother) smoother.paused(locked);
+  };
+
   const closeMenu = () => {
     nav.classList.remove("is-open");
     menuBtn.setAttribute("aria-expanded", "false");
     menuBtn.setAttribute("aria-label", "Open menu");
-    document.body.style.removeProperty("overflow");
+    lockScroll(false);
   };
 
   menuBtn.addEventListener("click", () => {
     const open = nav.classList.toggle("is-open");
     menuBtn.setAttribute("aria-expanded", String(open));
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    document.body.style.overflow = open ? "hidden" : "";
+    lockScroll(open);
   });
 
   nav.addEventListener("click", (e) => {
@@ -127,7 +136,9 @@ if (window.gsap && !reduceMotion) {
       "-=0.45"
     )
     .from(
-      ".site-header",
+      // the header's children, never the header itself: a transform on it
+      // would make the fixed drawer resolve against the header, not the viewport
+      [".logo", ".site-nav", ".site-header__actions"],
       { y: -16, opacity: 0, duration: 0.6 },
       "<"
     );
