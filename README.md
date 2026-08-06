@@ -25,4 +25,5 @@ npx serve .
 - Type: Switzer (Fontshare), weight 300 for display.
 - Photography: Unsplash. Portrait by Meysam Moghimzade.
 - The contact form is a placeholder — no backend yet.
+- Patient quote and review figures are invented for the demo, like the clinic itself.
 - Every push to `main` auto-deploys via Netlify.

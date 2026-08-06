@@ -12,18 +12,32 @@
 </head>
 <body>
 
-  <header class="site-header">
-    <a class="logo" href="/">BrightSmile.</a>
-    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-        <line x1="1" y1="6" x2="17" y2="6"></line>
-        <line x1="1" y1="12" x2="17" y2="12"></line>
-      </svg>
-    </button>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <a class="logo" href="#top">BrightSmile.</a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="#introduction">Practice</a>
+      <a href="#first-visit">First visit</a>
+      <a href="#services">Services</a>
+      <a href="#questions">Questions</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="pill-btn pill-btn--light header-cta" href="#contact">Book a visit</a>
+      <button class="menu-btn" type="button" id="menu-btn"
+              aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <line x1="1" y1="6" x2="17" y2="6"></line>
+          <line x1="1" y1="12" x2="17" y2="12"></line>
+        </svg>
+      </button>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
+  <main id="main">
+    <section class="hero" id="top">
       <div class="hero__media" aria-hidden="true">
         <img class="hero__photo"
              src="https://images.unsplash.com/photo-1642844808996-f61389364b51?q=80&w=2400&auto=format&fit=crop"
@@ -80,6 +94,70 @@
       </div>
     </section>
 
+    <section class="visit" id="first-visit" data-reveal-group>
+      <div class="container">
+        <p class="section-label" data-reveal>/ First visit</p>
+        <h2 class="section-title" data-reveal>The first hour,<br>minute by minute.</h2>
+        <p class="visit__note" data-reveal>The worst part of a dental visit is not knowing
+        what's coming. So here is the whole thing, in order, before you book.</p>
+
+        <ol class="visit__steps" role="list">
+          <li class="step" data-reveal>
+            <p class="step__time"><time datetime="PT0M">0:00</time></p>
+            <div class="step__body">
+              <h3 class="step__title">You arrive</h3>
+              <p>No clipboard at the desk — the forms went to your phone when you booked.
+              Wait is usually under five minutes, and you can wait outside if rooms are hard for you.</p>
+            </div>
+          </li>
+          <li class="step" data-reveal>
+            <p class="step__time"><time datetime="PT10M">0:10</time></p>
+            <div class="step__body">
+              <h3 class="step__title">We talk first</h3>
+              <p>Chair upright, nothing in your mouth. You tell us what you're avoiding and why.
+              Nobody asks why you waited — we already know the answer, and it doesn't matter.</p>
+            </div>
+          </li>
+          <li class="step" data-reveal>
+            <p class="step__time"><time datetime="PT25M">0:25</time></p>
+            <div class="step__body">
+              <h3 class="step__title">We look</h3>
+              <p>A scan and photographs, shown on the screen beside you as we go. You see
+              exactly what we see. Raise a hand at any point and everything stops.</p>
+            </div>
+          </li>
+          <li class="step" data-reveal>
+            <p class="step__time"><time datetime="PT45M">0:45</time></p>
+            <div class="step__body">
+              <h3 class="step__title">You decide</h3>
+              <p>A written plan with prices, emailed before you leave. Nothing is booked today
+              unless you want it booked. Coming in and going home again is a complete first visit.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="quote" aria-labelledby="quote-heading">
+      <div class="quote__media" aria-hidden="true">
+        <img class="quote__photo"
+             src="https://images.unsplash.com/photo-1575001064288-6fc676f69677?q=80&w=2400&auto=format&fit=crop"
+             alt="" width="2400" height="1350" loading="lazy">
+      </div>
+      <div class="container quote__content">
+        <p class="section-label">/ Patients</p>
+        <blockquote class="quote__text">
+          <p id="quote-heading">“I hadn't been to a dentist in nine years. I cried in the
+          car before I went in. Nobody made a thing of it — she just talked me through
+          what she was doing, the whole way.”</p>
+        </blockquote>
+        <div class="quote__meta">
+          <p class="quote__author">Marta K. <span>Patient since 2024</span></p>
+          <p class="quote__stat">4.9 average · 312 reviews</p>
+        </div>
+      </div>
+    </section>
+
     <section class="services" id="services" data-reveal-group>
       <div class="container">
         <p class="section-label" data-reveal>/ Services</p>
@@ -124,6 +202,93 @@
             <p class="service__price">from $75</p>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <section class="faq" id="questions" data-reveal-group>
+      <div class="container faq__grid">
+        <div class="faq__intro">
+          <p class="section-label" data-reveal>/ Questions</p>
+          <h2 class="section-title" data-reveal>The ones people<br>whisper.</h2>
+          <p class="faq__note" data-reveal>Asked by real patients, at the desk, usually
+          quietly. Answered here so you don't have to ask them out loud.</p>
+        </div>
+
+        <div class="faq__list" data-reveal>
+          <details class="qa">
+            <summary>
+              <span>Will it hurt?</span>
+              <span class="qa__marker" aria-hidden="true"></span>
+            </summary>
+            <div class="qa__answer">
+              <p>A cleaning or checkup, no — pressure and cold water, nothing sharp enough
+              to hurt. Anything involving a drill is numbed first, and we wait until you
+              confirm you're numb before starting. Pain means something is wrong, so we
+              stop and fix it rather than asking you to push through.</p>
+            </div>
+          </details>
+
+          <details class="qa">
+            <summary>
+              <span>It's been years. Am I going to get a lecture?</span>
+              <span class="qa__marker" aria-hidden="true"></span>
+            </summary>
+            <div class="qa__answer">
+              <p>No. Roughly a third of our patients arrive after five years or more away,
+              usually because of one bad appointment somewhere else. We're interested in
+              what happens next, not in what you should have done differently.</p>
+            </div>
+          </details>
+
+          <details class="qa">
+            <summary>
+              <span>What if I panic in the chair?</span>
+              <span class="qa__marker" aria-hidden="true"></span>
+            </summary>
+            <div class="qa__answer">
+              <p>Then we stop — that's the whole plan, and it's a normal afternoon for us.
+              Agree a hand signal with your dentist before we start; raising it stops
+              everything immediately, no explanation needed. Sitting up for a few minutes
+              and carrying on is common. So is going home and rebooking.</p>
+            </div>
+          </details>
+
+          <details class="qa">
+            <summary>
+              <span>I don't have insurance. What does that mean?</span>
+              <span class="qa__marker" aria-hidden="true"></span>
+            </summary>
+            <div class="qa__answer">
+              <p>You pay the prices listed on this page — they're the same with or without
+              cover. Anything above $500 can be split across three months at no extra cost.
+              You get the full written price before any treatment is booked, so nothing
+              arrives as a surprise.</p>
+            </div>
+          </details>
+
+          <details class="qa">
+            <summary>
+              <span>Can I bring someone with me?</span>
+              <span class="qa__marker" aria-hidden="true"></span>
+            </summary>
+            <div class="qa__answer">
+              <p>Yes, into the room and beside the chair for the whole appointment.
+              Headphones and your own music are fine too — most people find the sound
+              harder than the treatment.</p>
+            </div>
+          </details>
+
+          <details class="qa">
+            <summary>
+              <span>Can I ask something without booking anything?</span>
+              <span class="qa__marker" aria-hidden="true"></span>
+            </summary>
+            <div class="qa__answer">
+              <p>That's what the contact form below is for — ask one question, get one
+              answer by email, book nothing. No follow-up calls, no adding you to a list.</p>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
 
