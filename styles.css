@@ -316,6 +316,19 @@ img {
   letter-spacing: -0.02em;
 }
 
+/* masked line reveal — .line spans are built in JS, so titles stay
+   plain text (and fully visible) without it */
+.section-title .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em; /* keep descenders inside the clip box */
+  margin-bottom: -0.1em;
+}
+
+.section-title .line-inner {
+  display: block;
+}
+
 .intro__body {
   margin-top: 2.5rem;
   border-top: 1px solid var(--hairline-dark);

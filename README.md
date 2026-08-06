@@ -8,7 +8,8 @@ copy written for anxious patients.
 
 ## Stack
 
-Plain HTML + CSS + vanilla JS. GSAP + ScrollTrigger from CDN for motion.
+Plain HTML + CSS + vanilla JS. GSAP + ScrollTrigger + ScrollSmoother from CDN
+for motion (inertial scroll on desktop pointers; native feel on touch).
 No frameworks, no build step — the repo root deploys as-is (see `netlify.toml`).
 
 ## Run locally

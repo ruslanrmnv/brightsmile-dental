@@ -36,6 +36,10 @@
     </div>
   </header>
 
+  <!-- ScrollSmoother wrapper: fixed header and skip link stay outside -->
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+
   <main id="main">
     <section class="hero" id="top">
       <div class="hero__media" aria-hidden="true">
@@ -68,7 +72,7 @@
       <div class="container intro__grid">
         <div class="intro__text">
           <p class="section-label" data-reveal>/ Introduction</p>
-          <h2 class="section-title" data-reveal>Built for<br>the nervous.</h2>
+          <h2 class="section-title">Built for<br>the nervous.</h2>
           <div class="intro__body" data-reveal>
             <p>Dr. Sara Amani opened BrightSmile after ten years of watching
             the same thing happen: people waiting years to book, then
@@ -83,7 +87,7 @@
         </div>
 
         <figure class="intro__media" data-reveal>
-          <div class="intro__portrait-frame">
+          <div class="intro__portrait-frame" data-speed="0.94">
             <img class="intro__portrait"
                  src="https://images.unsplash.com/photo-1640599693221-c3e203a26229?q=80&w=1200&auto=format&fit=crop"
                  alt="Dr. Sara Amani, founder of BrightSmile Dental, in a calm black-and-white portrait"
@@ -97,7 +101,7 @@
     <section class="visit" id="first-visit" data-reveal-group>
       <div class="container">
         <p class="section-label" data-reveal>/ First visit</p>
-        <h2 class="section-title" data-reveal>The first hour,<br>minute by minute.</h2>
+        <h2 class="section-title">The first hour,<br>minute by minute.</h2>
         <p class="visit__note" data-reveal>The worst part of a dental visit is not knowing
         what's coming. So here is the whole thing, in order, before you book.</p>
 
@@ -142,7 +146,7 @@
       <div class="container">
         <div class="reviews__head">
           <p class="section-label" data-reveal>/ Patients</p>
-          <h2 class="section-title" id="reviews-heading" data-reveal>People who<br>almost didn't come.</h2>
+          <h2 class="section-title" id="reviews-heading">People who<br>almost didn't come.</h2>
           <p class="reviews__stat" data-reveal>4.9 average · 312 reviews</p>
         </div>
 
@@ -208,7 +212,7 @@
     <section class="services" id="services" data-reveal-group>
       <div class="container">
         <p class="section-label" data-reveal>/ Services</p>
-        <h2 class="section-title" data-reveal>What actually happens.</h2>
+        <h2 class="section-title">What actually happens.</h2>
         <p class="services__note" data-reveal>Five things we do most, priced before
         you sit down. Every visit moves at your pace.</p>
 
@@ -256,7 +260,7 @@
       <div class="container faq__grid">
         <div class="faq__intro">
           <p class="section-label" data-reveal>/ Questions</p>
-          <h2 class="section-title" data-reveal>The ones people<br>whisper.</h2>
+          <h2 class="section-title">The ones people<br>whisper.</h2>
           <p class="faq__note" data-reveal>Asked by real patients, at the desk, usually
           quietly. Answered here so you don't have to ask them out loud.</p>
         </div>
@@ -343,7 +347,7 @@
       <div class="container contact__grid">
         <div class="contact__text">
           <p class="section-label" data-reveal>/ Contact</p>
-          <h2 class="section-title" data-reveal>Book a visit.</h2>
+          <h2 class="section-title">Book a visit.</h2>
           <p class="contact__note" data-reveal>Tell us what you need — or just that
           you're nervous. We reply within one working day, by email. No phone call
           unless you ask for one.</p>
@@ -394,8 +398,12 @@
     </div>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    </div><!-- /#smooth-content -->
+  </div><!-- /#smooth-wrapper -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollSmoother.min.js" defer></script>
   <script src="main.js" defer></script>
 </body>
 </html>

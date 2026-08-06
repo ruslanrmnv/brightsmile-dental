@@ -84,6 +84,34 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 if (window.gsap && !reduceMotion) {
   gsap.registerPlugin(ScrollTrigger);
 
+  /* Inertial scroll — desktop pointers only. The native scrollbar stays the
+     source of truth and the content eases toward it, so keyboard, drawer
+     scroll-lock and the is-stuck header all keep working. Touch keeps the
+     platform's own scroll feel. */
+  let smoother = null;
+  if (window.ScrollSmoother && window.matchMedia("(pointer: fine)").matches) {
+    gsap.registerPlugin(ScrollSmoother);
+    smoother = ScrollSmoother.create({
+      smooth: 1,
+      effects: true, // reads data-speed (intro portrait drifts at 0.94)
+    });
+
+    // Anchor links ride the same easing instead of jumping
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link || link.classList.contains("skip-link")) return;
+      const target = document.querySelector(link.getAttribute("href"));
+      if (!target) return;
+      e.preventDefault();
+      gsap.to(smoother, {
+        scrollTop: Math.max(0, smoother.offset(target, "top top") - 80),
+        duration: 1,
+        ease: "power3.inOut",
+      });
+      history.pushState(null, "", link.getAttribute("href"));
+    });
+  }
+
   // Hero: masked line reveal + slow photo settle
   const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
 
@@ -122,19 +150,43 @@ if (window.gsap && !reduceMotion) {
     },
   });
 
-  // Scroll reveals: each group's children rise in once, staggered
+  /* Section titles reveal like the hero: lines slide out of a mask.
+     The .line spans are built here, so titles render as plain text
+     when JS is off or reduced motion is on. */
+  const splitTitleLines = (title) => {
+    if (!title) return [];
+    const parts = title.innerHTML.split(/<br\s*\/?>/i);
+    title.innerHTML = parts
+      .map((p) => `<span class="line"><span class="line-inner">${p.trim()}</span></span>`)
+      .join("");
+    return title.querySelectorAll(".line-inner");
+  };
+
+  /* Scroll reveals, one scenario per section:
+     title lines rise out of their masks, then the rest follows. */
   gsap.utils.toArray("[data-reveal-group]").forEach((group) => {
-    gsap.from(group.querySelectorAll("[data-reveal]"), {
-      y: 40,
-      opacity: 0,
-      duration: 0.8,
-      ease: "power3.out",
-      stagger: 0.06,
-      scrollTrigger: {
-        trigger: group,
-        start: "top 80%",
-        once: true,
-      },
-    });
+    const lines = splitTitleLines(group.querySelector(".section-title"));
+    if (lines.length) {
+      gsap.from(lines, {
+        yPercent: 120,
+        duration: 0.9,
+        ease: "power3.out",
+        stagger: 0.09,
+        scrollTrigger: { trigger: group, start: "top 80%", once: true },
+      });
+    }
+
+    const items = group.querySelectorAll("[data-reveal]");
+    if (items.length) {
+      gsap.from(items, {
+        y: 36,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out",
+        stagger: 0.07,
+        delay: lines.length ? 0.15 : 0,
+        scrollTrigger: { trigger: group, start: "top 80%", once: true },
+      });
+    }
   });
 }
