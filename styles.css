@@ -243,6 +243,22 @@ img {
   filter: brightness(0.75) saturate(0.8);
 }
 
+/* bottom scrim: the meta bar's 15px text sits over the photo's brightest
+   patch, which measured 2.44:1 unshaded. Fades out by mid-hero so the
+   photograph still carries the top two thirds. */
+.hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(12, 12, 12, 0.88) 0%,
+    rgba(12, 12, 12, 0.72) 25%,
+    rgba(12, 12, 12, 0.15) 45%,
+    rgba(12, 12, 12, 0) 60%
+  );
+}
+
 .hero__content {
   position: relative;
   z-index: 1;
@@ -271,11 +287,35 @@ img {
 
 .hero__meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-gutter);
+  gap: 1.25rem var(--space-gutter);
   border-top: 1px solid var(--hairline);
   padding-top: 1.5rem;
+}
+
+.hero__meta-id {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* proof in the first screen — the number people scroll to look for */
+.hero__proof {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+.hero__score {
+  font-size: 1.25rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: var(--text-light);
 }
 
 /* section label: / SERVICES */
