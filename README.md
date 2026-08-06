@@ -4,7 +4,7 @@ A landing page for a fictional dental clinic, built as a portfolio piece.
 Dark editorial direction: photography-first, one typeface, one accent color,
 copy written for anxious patients.
 
-**Live:** https://brightsmile-dental-832.netlify.app
+**Live:** https://bbrightsmiledental.netlify.app
 
 ## Stack
 
