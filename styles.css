@@ -852,6 +852,31 @@ img {
   white-space: nowrap;
 }
 
+/* the guarantee sits at the price list, where the doubt about the bill is */
+.services__promise {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 58ch;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.services__promise p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+.services__promise-lead {
+  font-size: 1.125rem;
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.services__promise .services__promise-lead {
+  color: var(--text-light);
+}
+
 @media (min-width: 768px) {
   .service {
     grid-template-columns: 3.5rem minmax(0, 4fr) minmax(0, 5fr) auto;
@@ -877,6 +902,36 @@ img {
   font-size: 0.9375rem;
   color: var(--text-secondary);
   max-width: 44ch;
+}
+
+/* proof beside the form — the last place doubt shows up */
+.contact__proof {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  max-width: 34ch;
+}
+
+.contact__proof li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+.contact__proof li:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.contact__proof-key {
+  font-size: 1.25rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: var(--text-light);
 }
 
 .contact__form {
