@@ -6,8 +6,24 @@
   <title>BrightSmile Dental — Dentistry, Without The Dread</title>
   <meta name="description" content="BrightSmile Dental. A calm, modern clinic for people who would rather not think about the dentist.">
 
-  <link rel="preconnect" href="https://api.fontshare.com">
-  <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://brightsmile.servicestudiobyruslan.com/">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <!-- How the link looks when a patient forwards it to whoever booked for them. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BrightSmile Dental">
+  <meta property="og:title" content="BrightSmile Dental — Dentistry, Without The Dread">
+  <meta property="og:description" content="A calm, modern clinic for people who would rather not think about the dentist.">
+  <meta property="og:url" content="https://brightsmile.servicestudiobyruslan.com/">
+  <meta property="og:image" content="https://brightsmile.servicestudiobyruslan.com/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Switzer is self-hosted (see @font-face in styles.css); the body weight is
+       preloaded so it arrives with the stylesheet rather than after it. -->
+  <link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -44,7 +60,11 @@
     <section class="hero" id="top">
       <div class="hero__media" aria-hidden="true">
         <img class="hero__photo"
-             src="https://images.unsplash.com/photo-1642844808996-f61389364b51?q=80&w=2400&auto=format&fit=crop"
+             src="assets/hero-chair-1400.webp"
+             srcset="assets/hero-chair-640.webp 640w, assets/hero-chair-900.webp 900w,
+                     assets/hero-chair-1400.webp 1400w, assets/hero-chair-1900.webp 1900w,
+                     assets/hero-chair.webp 2400w"
+             sizes="100vw"
              alt="" width="2400" height="1600" fetchpriority="high">
       </div>
 
@@ -95,7 +115,11 @@
         <figure class="intro__media" data-reveal>
           <div class="intro__portrait-frame" data-speed="0.94">
             <img class="intro__portrait"
-                 src="https://images.unsplash.com/photo-1640599693221-c3e203a26229?q=80&w=1200&auto=format&fit=crop"
+                 src="assets/portrait-sara-700.webp"
+                 srcset="assets/portrait-sara-320.webp 320w, assets/portrait-sara-500.webp 500w,
+                         assets/portrait-sara-700.webp 700w, assets/portrait-sara-900.webp 900w,
+                         assets/portrait-sara.webp 1200w"
+                 sizes="(min-width: 900px) 470px, 88vw"
                  alt="Dr. Sara Amani, founder of BrightSmile Dental, in a calm black-and-white portrait"
                  width="1200" height="1500" loading="lazy">
           </div>
@@ -166,7 +190,9 @@
               </blockquote>
               <figcaption class="review-card__who">
                 <img class="review-card__avatar"
-                     src="https://images.unsplash.com/photo-1714462396046-29272a3cb549?q=80&w=112&h=112&fit=crop&crop=faces&auto=format"
+                     src="assets/avatar-marta-112.webp"
+                     srcset="assets/avatar-marta-112.webp 112w, assets/avatar-marta.webp 224w"
+                     sizes="56px"
                      alt="" width="56" height="56" loading="lazy">
                 <span class="review-card__id">
                   <span class="review-card__name">Marta K.</span>
@@ -184,7 +210,9 @@
               </blockquote>
               <figcaption class="review-card__who">
                 <img class="review-card__avatar"
-                     src="https://images.unsplash.com/photo-1661859425965-0dc4dd6fb907?q=80&w=112&h=112&fit=crop&crop=faces&auto=format"
+                     src="assets/avatar-tomas-112.webp"
+                     srcset="assets/avatar-tomas-112.webp 112w, assets/avatar-tomas.webp 224w"
+                     sizes="56px"
                      alt="" width="56" height="56" loading="lazy">
                 <span class="review-card__id">
                   <span class="review-card__name">Tomas H.</span>
@@ -202,7 +230,9 @@
               </blockquote>
               <figcaption class="review-card__who">
                 <img class="review-card__avatar"
-                     src="https://images.unsplash.com/photo-1543949806-2c9935e6aa78?q=80&w=112&h=112&fit=crop&crop=faces&auto=format"
+                     src="assets/avatar-renee-112.webp"
+                     srcset="assets/avatar-renee-112.webp 112w, assets/avatar-renee.webp 224w"
+                     sizes="56px"
                      alt="" width="56" height="56" loading="lazy">
                 <span class="review-card__id">
                   <span class="review-card__name">Renee B.</span>
@@ -420,9 +450,11 @@
     </div><!-- /#smooth-content -->
   </div><!-- /#smooth-wrapper -->
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollSmoother.min.js" defer></script>
+  <!-- Vendored rather than pulled from cdnjs: one origin fewer to resolve, and
+       one service fewer that has to be up for the page to behave. -->
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/ScrollSmoother.min.js" defer></script>
   <script src="main.js" defer></script>
 </body>
 </html>

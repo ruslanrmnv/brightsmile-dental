@@ -1,4 +1,21 @@
 /* BrightSmile Dental — design tokens */
+
+/* Switzer came from Fontshare's CDN, so the first paint waited on a DNS lookup,
+   a TLS handshake and a stylesheet on someone else's server. Self-hosted now. */
+@font-face {
+  font-family: "Switzer";
+  src: url("assets/fonts/switzer-300.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Switzer";
+  src: url("assets/fonts/switzer-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   /* color */
   --bg-900: #0C0C0C;

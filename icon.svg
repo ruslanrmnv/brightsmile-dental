@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="BrightSmile Dental">
+  <rect width="32" height="32" rx="7" fill="#111213"/>
+  <path d="M9 12.5c0-2.2 1.6-3.6 3.4-3.6 1.3 0 2.3.5 3.6.5s2.3-.5 3.6-.5c1.8 0 3.4 1.4 3.4 3.6 0 3.2-1.6 5.4-2.4 8.1-.5 1.7-1 2.9-1.9 2.9-1 0-1.3-1.6-1.5-3.1-.2-1.3-.4-2.2-1.2-2.2s-1 .9-1.2 2.2c-.2 1.5-.5 3.1-1.5 3.1-.9 0-1.4-1.2-1.9-2.9C10.6 17.9 9 15.7 9 12.5Z"
+        fill="none" stroke="#2F9E8F" stroke-width="2" stroke-linejoin="round"/>
+</svg>
